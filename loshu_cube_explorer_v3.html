@@ -285,25 +285,12 @@ for(let i=0;i<WC.length-1;i++){
   mkTube(gp(a.p,a.L),gp(b.p,b.L),VC[a.L],PG.C,'C');
 }
 
-// ===== OUROBOROS — closed figure-8 through all 27, crossing SOURCE (2178 = HEART pos5) ×3 =====
-// Two lobes occupy the left/right halves of the cube; the path returns to centre between them
-// and again at the end, so SOURCE is touched three times and the orbit closes (∞).
-const SRC={p:5,L:1};
-const lobeL=[],lobeR=[];
-for(let L=0;L<3;L++)for(let p=1;p<=9;p++){
-  if(p===SRC.p&&L===SRC.L)continue;            // skip the centre itself
-  const n={p,L,x:(P2G[p].c-1),y:(L-1),z:(1-P2G[p].r)};
-  if(n.x<0)lobeL.push(n);
-  else if(n.x>0)lobeR.push(n);
-  else (n.y<0||(n.y===0&&n.z<0)?lobeL:lobeR).push(n); // centre column → balance by height
-}
-// Order each lobe as a continuous loop: angular sweep around the lobe's centroid (x-y plane).
-function orderLobe(lobe){
-  const cx=lobe.reduce((s,n)=>s+n.x,0)/lobe.length, cy=lobe.reduce((s,n)=>s+n.y,0)/lobe.length;
-  return lobe.slice().sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
-}
-// SRC → left lobe loop → SRC → right lobe loop → SRC  (1+13+1+13+1 = 29 positions)
-const OURO=[SRC,...orderLobe(lobeL),SRC,...orderLobe(lobeR),SRC];
+// ===== OUROBOROS — the Aetheria 432 player's walk (constants.ts, LO_SHU_WALK_OUROBOROS), official from 17 Nov 2026 =====
+// 29 steps, a closed figure-8 through all 27 cells, crossing SOURCE (2178 = HEART pos 5) three times:
+// start, crossing, return. Every step moves to a cube that touches the one before (length 31.85).
+const OURO_HZ=[2178,528,396,852,174,2907,5982,4212,4566,1935,417,963,1692,1206,
+               2178,4920,5628,3858,6336,1449,285,3150,741,639,2421,5274,3504,2664,2178];
+const OURO=OURO_HZ.map(hz=>{for(let L=0;L<3;L++){const i=FQ[L].indexOf(hz);if(i>=0)return{p:i+1,L};}});
 for(let i=0;i<OURO.length-1;i++){
   mkTube(gp(OURO[i].p,OURO[i].L),gp(OURO[i+1].p,OURO[i+1].L),'#ffcf4d',PG.O,'O');
 }

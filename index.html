@@ -432,22 +432,13 @@ const WALK_B=[];for(let p=1;p<=9;p++)for(let r=0;r<3;r++)WALK_B.push(_fi(r,p));
 // Walk C — Flying Star Vortex: nine-palace circuit 5,6,7,8,9,1,2,3,4 per layer. Emanate from the heart.
 const FLYING_STAR_ORDER=[5,6,7,8,9,1,2,3,4];
 const WALK_C=[];for(let r=0;r<3;r++)for(const p of FLYING_STAR_ORDER)WALK_C.push(_fi(r,p));
-// Ouroboros — closed figure-8 through all 27, crossing SOURCE (2178 = HEART pos5) ×3.
-// Same construction as the 3D cube's path, so the audio walk traces the figure you see.
-const P2G={};for(let r=0;r<3;r++)for(let c=0;c<3;c++)P2G[LOSHU_GRID[r][c]]={r,c};
-const WALK_O=(function(){
-  const SRC={p:5,L:1},lobeL=[],lobeR=[];
-  for(let L=0;L<3;L++)for(let p=1;p<=9;p++){
-    if(p===5&&L===1)continue;
-    const n={p,L,x:(P2G[p].c-1),y:(L-1),z:(1-P2G[p].r)};
-    if(n.x<0)lobeL.push(n);
-    else if(n.x>0)lobeR.push(n);
-    else (n.y<0||(n.y===0&&n.z<0)?lobeL:lobeR).push(n);
-  }
-  const ord=l=>{const cx=l.reduce((s,n)=>s+n.x,0)/l.length,cy=l.reduce((s,n)=>s+n.y,0)/l.length;
-    return l.slice().sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));};
-  return [SRC,...ord(lobeL),SRC,...ord(lobeR),SRC].map(n=>_fi(n.L,n.p));
-})();
+// Ouroboros — the Aetheria 432 player's walk (constants.ts LO_SHU_WALK_OUROBOROS), official from
+// 17 Nov 2026: a closed figure-8 through all 27, crossing SOURCE (2178 = HEART pos5) ×3 (start,
+// crossing, return). Every step moves to a cube that touches the one before. The 3D cube draws the
+// same list, so the audio walk traces the figure you see.
+const OURO_HZ=[2178,528,396,852,174,2907,5982,4212,4566,1935,417,963,1692,1206,
+               2178,4920,5628,3858,6336,1449,285,3150,741,639,2421,5274,3504,2664,2178];
+const WALK_O=OURO_HZ.map(hz=>F.findIndex(x=>x.f===hz));
 // Composite walks. CAB = Vortex→Ascent→Pillar (81). CABI = CAB + Ouroboros (110).
 const WALK_CAB=[...WALK_C,...WALK_A,...WALK_B];
 const WALK_CABI=[...WALK_CAB,...WALK_O];
